@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-header bg-primary text-white text-center">
+                    <h3>Update Info</h3>
+                </div>
+
+                <div class="card-body">
+                    <form method="POST">
+                        {% csrf_token %}
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="fName" class="form-label">First Name</label>
+                                {{ form.fName }}
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="lName" class="form-label">Last Name</label>
+                                {{ form.lName }}
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="price" class="form-label">Price</label>
+                                {{ form.price }}
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="tall" class="form-label">Tall</label>
+                                {{ form.tall }}
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="weight" class="form-label">Weight</label>
+                                {{ form.weight }}
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="categories" class="form-label">Category</label>
+                                {{ form.categories }}
+                            </div>
+
+                            <div class="col-12 mb-3">
+                                <label for="addres" class="form-label">Address</label>
+                                {{ form.addres }}
+                            </div>
+
+                            <div class="col-12 mb-3">
+                                <label class="form-label">Created at</label>
+                                <input type="text" value="{{ info.created_at|date:'Y-m-d H:i' }}" class="form-control"
+                                    readonly>
+                            </div>
+                        </div>
+
+                        <div class="text-center mt-4">
+                            <button type="submit" class="btn btn-primary px-5">
+                                <i class="bi bi-save me-2"></i> Update
+                            </button>
+                            <a href="{% url 'dashboard' %}" class="btn btn-secondary ms-2">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

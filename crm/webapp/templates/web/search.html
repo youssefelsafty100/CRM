@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center text-primary mb-4">Search Info Records</h2>
+
+    <form method="get" class="d-flex justify-content-center mb-4" role="search">
+        <div class="input-group shadow-sm" style="max-width: 400px;">
+            <input type="text" name="q" class="form-control" placeholder="Enter name to search..."
+                value="{{ request.GET.q }}">
+            <button class="btn btn-primary" type="submit">Search</button>
+        </div>
+    </form>
+
+    <div class="card shadow border-0" style="background-color: #f9fbfd;">
+        <div class="card-body">
+            {% if results %}
+            <table class="table table-hover text-center bg-white">
+                <thead class="text-dark" style="background-color: #f0f8ff;">
+                    <tr>
+                        <th>#</th>
+                        <th>First Name</th>
+                        <th>Last Name</th>
+                        <th>Price</th>
+                        <th>Category</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in results %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ item.fName }}</td>
+                        <td>{{ item.lName }}</td>
+                        <td>{{ item.price }}</td>
+                        <td>{{ item.category.name }}</td>
+                        <td>
+                            <a href="{% url 'view_info' item.id %}" class="btn btn-sm btn-outline-info">View</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="text-center mb-0 p-3 rounded" style="background-color: #f0f8ff; color: #333;">
+                No results found.
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
