@@ -3,6 +3,7 @@ from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from django.db.models import Q
 from django.contrib import messages
+from django.views.decorators.http import require_POST
 import logging
 from .forms import *
 from .models import Info
@@ -82,6 +83,7 @@ def update_info(request, info_id):
     return render(request, 'web/update.html', {'form': form, 'info': info_instance})
 
 @login_required(login_url='login')
+@require_POST
 def delete_info(request, info_id):
     info_to_delete = get_object_or_404(Info, id=info_id)
     info_to_delete.delete()

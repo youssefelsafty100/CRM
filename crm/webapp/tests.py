@@ -1,3 +1,72 @@
+from django.contrib.auth.models import User
 from django.test import TestCase
+from django.urls import reverse
+
+from .models import Categories, Info
 
 
+class CrmTests(TestCase):
+    def setUp(self):
+        self.user = User.objects.create_user('staff', password='test-only')
+        self.category = Categories.objects.create(name='VIP')
+        self.client_record = Info.objects.create(
+            fName='Mona', lName='Ali', tall=165, weight=60, price='150.00', addres='Cairo'
+        )
+        self.client_record.categories.add(self.category)
+
+    def form_data(self, **changes):
+        data = {
+            'fName': 'Omar', 'lName': 'Hassan', 'tall': 180, 'weight': 80,
+            'price': '200.00', 'addres': 'Giza', 'categories': [self.category.id],
+        }
+        return {**data, **changes}
+
+    def test_private_pages_require_login(self):
+        for url in (
+            reverse('dashboard'),
+            reverse('info'),
+            reverse('search'),
+            reverse('view_info', args=[self.client_record.id]),
+            reverse('update_info', args=[self.client_record.id]),
+        ):
+            with self.subTest(url=url):
+                response = self.client.get(url)
+                self.assertEqual(response.status_code, 302)
+                self.assertIn(reverse('login'), response.url)
+
+    def test_register_then_login(self):
+        self.client.post(reverse('register'), {
+            'username': 'newuser', 'email': 'new@example.com',
+            'password1': 'S0me-long-pass', 'password2': 'S0me-long-pass',
+        })
+        response = self.client.post(
+            reverse('login'), {'username': 'newuser', 'password': 'S0me-long-pass'}
+        )
+        self.assertRedirects(response, reverse('dashboard'))
+
+    def test_dashboard_shows_client_and_category(self):
+        self.client.force_login(self.user)
+        response = self.client.get(reverse('dashboard'))
+        self.assertContains(response, 'Mona')
+        self.assertContains(response, 'VIP')
+
+    def test_create_and_update(self):
+        self.client.force_login(self.user)
+        self.client.post(reverse('info'), self.form_data())
+        record = Info.objects.get(fName='Omar')
+        self.client.post(reverse('update_info', args=[record.id]), self.form_data(addres='Alexandria'))
+        record.refresh_from_db()
+        self.assertEqual(record.addres, 'Alexandria')
+
+    def test_search(self):
+        self.client.force_login(self.user)
+        self.assertContains(self.client.get(reverse('search'), {'q': 'mon'}), 'Mona')
+        self.assertNotContains(self.client.get(reverse('search'), {'q': 'zzz'}), 'Mona')
+
+    def test_delete_only_works_with_post(self):
+        self.client.force_login(self.user)
+        url = reverse('delete_info', args=[self.client_record.id])
+        self.assertEqual(self.client.get(url).status_code, 405)
+        self.assertTrue(Info.objects.filter(id=self.client_record.id).exists())
+        self.client.post(url)
+        self.assertFalse(Info.objects.filter(id=self.client_record.id).exists())

@@ -33,7 +33,7 @@
                         <td>{{ item.fName }}</td>
                         <td>{{ item.lName }}</td>
                         <td>{{ item.price }}</td>
-                        <td>{{ item.category.name }}</td>
+                        <td>{{ item.categories.all|join:", " }}</td>
                         <td>
                             <a href="{% url 'view_info' item.id %}" class="btn btn-sm btn-outline-info">View</a>
                         </td>

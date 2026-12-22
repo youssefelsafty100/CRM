@@ -12,7 +12,6 @@ urlpatterns = [
     path('update/<int:info_id>/',views.update_info,name='update_info'),
     path('delet/<int:info_id>/',views.delete_info,name='delete_info'),
     path('search/',views.search,name='search'),
-    path('',views.padge_404,name='padge_404'),
 ]
  
 
