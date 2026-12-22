@@ -4,6 +4,8 @@
 
 A small customer relationship management app built with Django. Staff register, log in, and manage client records from one dashboard.
 
+![Client dashboard with demo data](docs/dashboard.png)
+
 ## Features
 
 - Registration, login and logout using Django's auth system

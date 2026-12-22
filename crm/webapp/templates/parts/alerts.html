@@ -1,44 +1,6 @@
-{% extends 'base.html' %}
-
-{% block content %}
-<div class="container py-4">
-    <div class="row justify-content-center">
-        <div class="col-md-8">
-            {% if message_title %}
-            <div class="alert alert-{{ message_type }} text-center shadow-sm fade show" role="alert"
-                id="auto-hide-message">
-
-                {% if message_type == 'success' %}
-                <i class="bi bi-check-circle-fill me-2" style="font-size: 1.2rem;"></i>
-                {% elif message_type == 'error' %}
-                <i class="bi bi-x-circle-fill me-2" style="font-size: 1.2rem;"></i>
-                {% else %}
-                <i class="bi bi-info-circle-fill me-2" style="font-size: 1.2rem;"></i>
-                {% endif %}
-
-                <strong class="me-2">{{ message_title }}</strong>
-                <span class="me-4">{{ message_text }}</span>
-
-                <a href="{% url 'dashboard' %}" class="btn btn-sm btn-outline-{{ message_type }}">
-                    Back to Dashboard
-                </a>
-            </div>
-            {% endif %}
-
-        </div>
-    </div>
+{% for message in messages %}
+<div class="alert alert-{{ message.tags }} alert-dismissible fade show shadow-sm" role="alert">
+    {{ message }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
 </div>
-{% endblock %}
-
-{% block extra_js %}
-<script>
-    setTimeout(function () {
-        const msg = document.getElementById('auto-hide-message');
-        if (msg) {
-            msg.style.transition = "opacity 0.5s ease";
-            msg.style.opacity = 0;
-            setTimeout(() => msg.remove(), 500);
-        }
-    }, 3000);
-</script>
-{% endblock %}
+{% endfor %}

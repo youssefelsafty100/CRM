@@ -38,21 +38,17 @@
 
                     <tr>
                         <th>Category</th>
-                        <td>{{ info.category.name }}</td>
+                        <td>{{ info.categories.all|join:", " }}</td>
                     </tr>
                     <tr>
                         <th>Address</th>
                         <td>{{ info.addres }}</td>
                     </tr>
-                    <tr>
-                        <th>Date Created</th>
-                        <td>{{ info.created_at|date:"Y-m-d H:i" }}</td>
-                    </tr>
                 </tbody>
             </table>
 
             <div class="text-center mt-4">
-                <a href="{% url 'home' %}" class="btn btn-outline-secondary">
+                <a href="{% url 'dashboard' %}" class="btn btn-outline-secondary">
                     <i class="bi bi-arrow-left-circle me-1"></i> Back to Dashboard
                 </a>
 

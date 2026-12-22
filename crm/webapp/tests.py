@@ -44,6 +44,11 @@ class CrmTests(TestCase):
         )
         self.assertRedirects(response, reverse('dashboard'))
 
+    def test_status_message_is_shown_once(self):
+        self.client.force_login(self.user)
+        response = self.client.post(reverse('info'), self.form_data(), follow=True)
+        self.assertContains(response, 'Info added successfully', count=1)
+
     def test_dashboard_shows_client_and_category(self):
         self.client.force_login(self.user)
         response = self.client.get(reverse('dashboard'))
