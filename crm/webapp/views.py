@@ -17,8 +17,11 @@ def register(request):
     if request.method == 'POST':
         form = CustomUserCreationForm(request.POST)
         if form.is_valid():
-            form.save()
-            messages.success(request, 'Registration is successfully')
+            # New accounts cannot log in until an admin approves them.
+            user = form.save(commit=False)
+            user.is_active = False
+            user.save()
+            messages.info(request, 'Account created. You can log in after an admin approves it.')
             return redirect('login')
     else:
         form = CustomUserCreationForm()
@@ -35,7 +38,7 @@ def login_view(request):
             messages.success(request, 'Login is successfully')
             return redirect('dashboard')
         else:
-            messages.error(request, 'Invalid username or password')
+            messages.error(request, 'Invalid username or password, or the account is waiting for approval.')
     else:
         form = LoginForm()
 

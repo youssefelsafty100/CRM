@@ -9,6 +9,7 @@ A small customer relationship management app built with Django. Staff register, 
 ## Features
 
 - Registration, login and logout using Django's auth system
+- New accounts wait for admin approval: in `/admin/`, open Users, select the account and choose "Approve selected accounts"
 - Create, view, update and delete client records (login required)
 - Client categories (many-to-many)
 - Search by first name or record ID

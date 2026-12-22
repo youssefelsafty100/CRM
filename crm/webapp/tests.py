@@ -1,5 +1,5 @@
 from django.contrib.auth.models import User
-from django.test import TestCase
+from django.test import Client, TestCase
 from django.urls import reverse
 
 from .models import Categories, Info
@@ -34,15 +34,24 @@ class CrmTests(TestCase):
                 self.assertEqual(response.status_code, 302)
                 self.assertIn(reverse('login'), response.url)
 
-    def test_register_then_login(self):
+    def test_new_account_needs_admin_approval(self):
         self.client.post(reverse('register'), {
             'username': 'newuser', 'email': 'new@example.com',
             'password1': 'S0me-long-pass', 'password2': 'S0me-long-pass',
         })
-        response = self.client.post(
-            reverse('login'), {'username': 'newuser', 'password': 'S0me-long-pass'}
-        )
-        self.assertRedirects(response, reverse('dashboard'))
+        credentials = {'username': 'newuser', 'password': 'S0me-long-pass'}
+        response = self.client.post(reverse('login'), credentials)
+        self.assertContains(response, 'waiting for approval')
+        self.assertEqual(self.client.get(reverse('dashboard')).status_code, 302)
+
+        # An admin approves the account from the users list.
+        admin = Client()
+        admin.force_login(User.objects.create_superuser('boss', password='test-only'))
+        admin.post(reverse('admin:auth_user_changelist'), {
+            'action': 'approve_accounts',
+            '_selected_action': [User.objects.get(username='newuser').id],
+        })
+        self.assertRedirects(self.client.post(reverse('login'), credentials), reverse('dashboard'))
 
     def test_status_message_is_shown_once(self):
         self.client.force_login(self.user)
