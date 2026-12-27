@@ -4,6 +4,8 @@
 
 A small customer relationship management app built with Django. Staff register, log in, and manage client records from one dashboard.
 
+**Live demo:** https://youssef-django-crm.vercel.app (user `demo`, password `demo-crm-2026`). The clients are fake and the data resets every 30 minutes.
+
 ![Client dashboard with demo data](docs/dashboard.png)
 
 ## Features
