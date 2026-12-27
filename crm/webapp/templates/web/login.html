@@ -7,6 +7,12 @@
 <div class="container mt-5" style="max-width: 400px;">
     <div class="card shadow p-4">
         <h2 class="text-center mb-4">Login</h2>
+        {% if demo_username %}
+        <div class="alert alert-info">
+            Demo account: <strong>{{ demo_username }}</strong> / <strong>{{ demo_password }}</strong><br>
+            <small>The clients are fake, and the data resets every 30 minutes.</small>
+        </div>
+        {% endif %}
         <form method="post">
             {% csrf_token %}
             {{ form|crispy }}

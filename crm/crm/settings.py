@@ -38,6 +38,10 @@ ALLOWED_HOSTS = [
 ]
 
 
+# Public demo: fake data in a temporary database that resets itself. Never use it for real data.
+DEMO_MODE = os.environ.get('DEMO_MODE', 'False').lower() in ('true', '1')
+
+
 # Application definition
 
 INSTALLED_APPS = [
@@ -66,6 +70,9 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
+if DEMO_MODE:
+    MIDDLEWARE.insert(0, 'webapp.demo.DemoResetMiddleware')
+
 ROOT_URLCONF = 'crm.urls'
 
 TEMPLATES = [
@@ -80,6 +87,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'webapp.demo.demo_context',
             ],
         },
     },
@@ -97,6 +105,13 @@ DATABASES = {
         'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
+
+
+if DEMO_MODE:
+    DATABASES['default']['NAME'] = '/tmp/crm-demo.sqlite3'
+    SESSION_ENGINE = 'django.contrib.sessions.backends.signed_cookies'
+    SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = True
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 
 # Password validation

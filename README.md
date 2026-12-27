@@ -40,6 +40,7 @@ Open http://127.0.0.1:8000/. Add categories from `/admin/` before creating the f
 | `DJANGO_SECRET_KEY` | Required when `DEBUG` is off | none |
 | `DEBUG` | Development mode | `False` |
 | `ALLOWED_HOSTS` | Comma separated host names | `localhost,127.0.0.1` |
+| `DEMO_MODE` | Public demo with fake data that resets itself. Do not use it for real data | `False` |
 
 ## Tests
 

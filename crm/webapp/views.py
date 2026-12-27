@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
@@ -14,6 +15,10 @@ def index(request):
     return render(request, 'web/index.html')
 
 def register(request):
+    if settings.DEMO_MODE:
+        messages.info(request, 'Registration is off in the demo. Use the demo account below.')
+        return redirect('login')
+
     if request.method == 'POST':
         form = CustomUserCreationForm(request.POST)
         if form.is_valid():

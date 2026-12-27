@@ -2,6 +2,7 @@ from django.contrib.auth.models import User
 from django.test import Client, TestCase
 from django.urls import reverse
 
+from .demo import DEMO_PASSWORD, DEMO_USERNAME, reset_demo_data
 from .models import Categories, Info
 
 
@@ -84,3 +85,15 @@ class CrmTests(TestCase):
         self.assertTrue(Info.objects.filter(id=self.client_record.id).exists())
         self.client.post(url)
         self.assertFalse(Info.objects.filter(id=self.client_record.id).exists())
+
+    def test_demo_data_can_be_reset(self):
+        User.objects.all().delete()
+        reset_demo_data()
+        reset_demo_data()
+        self.assertEqual(Info.objects.count(), 6)
+        self.assertTrue(self.client.login(username=DEMO_USERNAME, password=DEMO_PASSWORD))
+        self.assertFalse(User.objects.get(username=DEMO_USERNAME).is_staff)
+
+    def test_registration_is_off_in_the_demo(self):
+        with self.settings(DEMO_MODE=True):
+            self.assertRedirects(self.client.get(reverse('register')), reverse('login'))
